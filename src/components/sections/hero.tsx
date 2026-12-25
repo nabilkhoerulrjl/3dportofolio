@@ -73,10 +73,10 @@ const HeroSection = () => {
                   <p
                     className={cn(
                       "md:self-start md:mt-4 font-thin text-md text-slate-500 dark:text-zinc-400 ml-3",
-                      "cursor-default font-display sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
+                      "cursor-default font-display sm:text-xl md:text-xl sm:whitespace-nowrap bg-clip-text "
                     )}
                   >
-                    AI Enthusiast
+                    Software Engineer &amp; System Administrator
                   </p>
                 </BlurIn>
               </div>
@@ -91,7 +91,7 @@ const HeroSection = () => {
                   <BoxReveal delay={2} width="100%" >
                     <Button className="flex items-center gap-2 w-full">
                       <File size={24} />
-                      <p>Resume</p>
+                      <p>Curriculum Vitae</p>
                     </Button>
                   </BoxReveal>
                 </Link>
