@@ -46,18 +46,17 @@ const STATES = {
       },
     },
   },
-  // Experience: keep the 3D keyboard visible in the background with a
-  // tilted pose, transitioning smoothly between Hero and Skills.
+  // Experience: match the Hero keyboard pose on the right side
   experience: {
     desktop: {
       scale: { x: 0.25, y: 0.25, z: 0.25 },
-      position: { x: 420, y: -150, z: 0 },
-      rotation: { x: 0, y: -Math.PI / 6, z: 0 },
+      position: { x: 400, y: -200, z: 0 },
+      rotation: { x: 0, y: 0, z: 0 },
     },
     mobile: {
-      scale: { x: 0.16, y: 0.16, z: 0.16 },
-      position: { x: 0, y: -150, z: 0 },
-      rotation: { x: 0, y: -Math.PI / 6, z: 0 },
+      scale: { x: 0.15, y: 0.15, z: 0.15 },
+      position: { x: 0, y: -200, z: 0 },
+      rotation: { x: 0, y: 0, z: 0 },
     },
   },
   skills: {
@@ -264,7 +263,7 @@ const AnimatedBackground = () => {
           paused: true,
         }
       );
-      if (activeSection === "hero") {
+      if (activeSection === "hero" || activeSection === "experience") {
         rotateKeyboard.restart();
         teardownKeyboard.pause();
       } else if (activeSection === "contact") {
