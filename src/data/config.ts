@@ -21,7 +21,9 @@ const config = {
     "interactive websites",
   ],
   author: "Nabil Rijal",
-  email: "abhijitzende75@gmail.com",
+  email: "nabilkhoerulrjl2002@gmail.com",
+  whatsapp: "6285945751995",
+  whatsappDisplay: "+62 859-4575-1995",
   site: "https://abhijitzende.com",
 
   get ogImg() {

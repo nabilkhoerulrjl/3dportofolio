@@ -12,7 +12,7 @@ pipeline {
         IMAGE_TAG     = "${env.BUILD_NUMBER}"
         APP_PORT      = '3000'
         // Optional: buat Secret Text di Jenkins dengan ID 'RESEND_API_KEY' jika form email diaktifkan
-        // RESEND_API_KEY = credentials('RESEND_API_KEY')
+        RESEND_API_KEY = credentials('RESEND_API_KEY')
     }
 
     stages {

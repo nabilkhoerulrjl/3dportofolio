@@ -1,5 +1,6 @@
 "use client";
-import { Check, ChevronRight, Loader2 } from "lucide-react";
+import { ChevronRight, Loader2, Mail } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 import React from "react";
 import { Label } from "./ui/label";
 import { Input } from "./ui/ace-input";
@@ -7,7 +8,7 @@ import { Textarea } from "./ui/ace-textarea";
 import { cn } from "@/lib/utils";
 import { useToast } from "./ui/use-toast";
 import { Button } from "./ui/button";
-import { useRouter } from "next/navigation";
+import { config } from "@/data/config";
 
 const ContactForm = () => {
   const [fullName, setFullName] = React.useState("");
@@ -16,7 +17,6 @@ const ContactForm = () => {
   const [loading, setLoading] = React.useState(false);
 
   const { toast } = useToast();
-  const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -34,33 +34,67 @@ const ContactForm = () => {
         }),
       });
       const data = await res.json();
-      if (data.error) throw new Error(data.error);
+      if (!res.ok || data.error || data.resendError) {
+        throw new Error(data.error || "Failed to send email.");
+      }
       toast({
-        title: "Thank you!",
-        description: "I'll get back to you as soon as possible.",
+        title: "Email sent!",
+        description: "Thank you! I'll get back to you as soon as possible.",
         variant: "default",
         className: cn("top-0 mx-auto flex fixed md:top-4 md:right-4"),
       });
-      setLoading(false);
       setFullName("");
       setEmail("");
       setMessage("");
-      const timer = setTimeout(() => {
-        router.push("/");
-        clearTimeout(timer);
-      }, 1000);
     } catch (err) {
       toast({
-        title: "Error",
-        description: "Something went wrong! Please check the fields.",
+        title: "Failed to send email",
+        description:
+          err instanceof Error
+            ? err.message
+            : "Something went wrong! Please check the fields or try WhatsApp.",
         className: cn(
           "top-0 w-full flex justify-center fixed md:max-w-7xl md:top-4 md:right-4"
         ),
         variant: "destructive",
       });
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
+
+  const handleWhatsApp = () => {
+    const trimmedName = fullName.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
+    if (trimmedName.length < 2 || trimmedMessage.length < 5) {
+      toast({
+        title: "Incomplete fields",
+        description: "Please fill in your name and message before opening WhatsApp.",
+        className: cn(
+          "top-0 w-full flex justify-center fixed md:max-w-7xl md:top-4 md:right-4"
+        ),
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const senderInfo = trimmedEmail
+      ? `${trimmedName} (${trimmedEmail})`
+      : trimmedName;
+    const text = `Halo Nabil, saya ${senderInfo}.\n\n${trimmedMessage}`;
+    const url = `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(text)}`;
+
+    window.open(url, "_blank", "noopener,noreferrer");
+    toast({
+      title: "Opening WhatsApp...",
+      description: "Your message is ready to send via WhatsApp.",
+      variant: "default",
+      className: cn("top-0 mx-auto flex fixed md:top-4 md:right-4"),
+    });
+  };
+
   return (
     <form className="min-w-7xl mx-auto sm:mt-4" onSubmit={handleSubmit}>
       <div className="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-2 mb-4">
@@ -90,7 +124,7 @@ const ContactForm = () => {
       <div className="grid w-full gap-1.5 mb-4">
         <Label htmlFor="content">Your Message</Label>
         <Textarea
-          placeholder="Tell me about about your project,"
+          placeholder="Tell me about your project..."
           id="content"
           required
           value={message}
@@ -100,23 +134,41 @@ const ContactForm = () => {
           I&apos;ll never share your data with anyone else. Pinky promise!
         </p>
       </div>
-      <Button
-        disabled={loading}
-        className="bg-gradient-to-br relative group/btn from-black dark:from-zinc-900 dark:to-zinc-900 to-neutral-600 block dark:bg-zinc-800 w-full text-white rounded-md h-10 font-medium shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:shadow-[0px_1px_0px_0px_var(--zinc-800)_inset,0px_-1px_0px_0px_var(--zinc-800)_inset]"
-        type="submit"
-      >
-        {loading ? (
-          <div className="flex items-center justify-center">
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            <p>Please wait</p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <Button
+          disabled={loading}
+          className="bg-gradient-to-br relative group/btn from-black dark:from-zinc-900 dark:to-zinc-900 to-neutral-600 block dark:bg-zinc-800 w-full text-white rounded-md h-10 font-medium shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:shadow-[0px_1px_0px_0px_var(--zinc-800)_inset,0px_-1px_0px_0px_var(--zinc-800)_inset]"
+          type="submit"
+        >
+          {loading ? (
+            <div className="flex items-center justify-center">
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <p>Please wait</p>
+            </div>
+          ) : (
+            <div className="flex items-center justify-center gap-2">
+              <Mail className="w-4 h-4" />
+              <span>Send via Email</span>
+              <ChevronRight className="w-4 h-4" />
+            </div>
+          )}
+          <BottomGradient />
+        </Button>
+
+        <Button
+          type="button"
+          disabled={loading}
+          onClick={handleWhatsApp}
+          className="bg-gradient-to-br relative group/btn from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 block w-full text-white rounded-md h-10 font-medium shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset]"
+        >
+          <div className="flex items-center justify-center gap-2">
+            <SiWhatsapp className="w-4 h-4" />
+            <span>Send via WhatsApp</span>
+            <ChevronRight className="w-4 h-4" />
           </div>
-        ) : (
-          <div className="flex items-center justify-center">
-            Send Message <ChevronRight className="w-4 h-4 ml-4" />
-          </div>
-        )}
-        <BottomGradient />
-      </Button>
+          <BottomGradient />
+        </Button>
+      </div>
     </form>
   );
 };
