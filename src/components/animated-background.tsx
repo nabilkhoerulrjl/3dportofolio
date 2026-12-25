@@ -21,8 +21,8 @@ const STATES = {
       rotation: { x: 0, y: 0, z: 0 },
     },
     mobile: {
-      scale: { x: 0.15, y: 0.15, z: 0.15 },
-      position: { x: 0, y: -200, z: 0 },
+      scale: { x: 0.14, y: 0.14, z: 0.14 },
+      position: { x: 0, y: -230, z: 0 },
       rotation: { x: 0, y: 0, z: 0 },
     },
   },
@@ -54,8 +54,8 @@ const STATES = {
       rotation: { x: 0, y: 0, z: 0 },
     },
     mobile: {
-      scale: { x: 0.15, y: 0.15, z: 0.15 },
-      position: { x: 0, y: -200, z: 0 },
+      scale: { x: 0.14, y: 0.14, z: 0.14 },
+      position: { x: 0, y: -230, z: 0 },
       rotation: { x: 0, y: 0, z: 0 },
     },
   },
@@ -133,6 +133,8 @@ const AnimatedBackground = () => {
   const { isLoading, bypassLoading } = usePreloader();
   const { theme } = useTheme();
   const isMobile = useMediaQuery("(max-width: 768px)");
+  const isMobileRef = useRef(isMobile);
+  isMobileRef.current = isMobile;
   const splineContainer = useRef<HTMLDivElement>(null);
   const [splineApp, setSplineApp] = useState<Application>();
 
@@ -148,8 +150,19 @@ const AnimatedBackground = () => {
   }>();
 
   const keyboardStates = (section: Section) => {
-    return STATES[section][isMobile ? "mobile" : "desktop"];
+    return STATES[section][isMobileRef.current ? "mobile" : "desktop"];
   };
+
+  // Sync keyboard transform when viewport switches between desktop and mobile
+  useEffect(() => {
+    if (!splineApp) return;
+    const kbd: SPEObject | undefined = splineApp.findObjectByName("keyboard");
+    if (!kbd) return;
+    const target = STATES[activeSection][isMobile ? "mobile" : "desktop"];
+    gsap.to(kbd.scale, { ...target.scale, duration: 0.6 });
+    gsap.to(kbd.position, { ...target.position, duration: 0.6 });
+    gsap.to(kbd.rotation, { ...target.rotation, duration: 0.6 });
+  }, [isMobile, splineApp]);
 
   const handleMouseHover = (e: SplineEvent) => {
     if (!splineApp || selectedSkill?.name === e.target.name) return;

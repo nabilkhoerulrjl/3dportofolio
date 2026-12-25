@@ -25,16 +25,16 @@ const HeroSection = () => {
             "h-[calc(100dvh-3rem)] md:h-[calc(100dvh-4rem)] z-[2]",
             "col-span-1",
             "flex flex-col justify-start md:justify-center items-center md:items-start",
-            "pt-28 sm:pt-0 sm:pb-32 md:p-24 lg:p-40 xl:p-48"
+            "pt-24 px-6 sm:pt-28 sm:pb-32 md:p-24 lg:p-40 xl:p-48"
           )}
         >
           {!isLoading && (
             <>
-              <div className="">
+              <div className="w-full text-center md:text-left">
                 <BlurIn delay={0.7}>
                   <p
                     className={cn(
-                      "md:self-start mt-4 font-thin text-md text-slate-500 dark:text-zinc-400 ml-3",
+                      "md:self-start mt-4 font-thin text-md text-slate-500 dark:text-zinc-400 md:ml-3",
                       "cursor-default font-display sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
                     )}
                   >
@@ -47,7 +47,7 @@ const HeroSection = () => {
                     <TooltipTrigger asChild>
                       <h1
                         className={cn(
-                          "font-thin text-6xl text-transparent text-slate-800 ml-1 text-left",
+                          "font-thin text-6xl text-transparent text-slate-800 md:ml-1 text-center md:text-left",
                           "cursor-default text-edge-outline font-display sm:text-7xl md:text-9xl "
                         )}
                       >
@@ -72,8 +72,8 @@ const HeroSection = () => {
                 <BlurIn delay={1.2}>
                   <p
                     className={cn(
-                      "md:self-start md:mt-4 font-thin text-md text-slate-500 dark:text-zinc-400 ml-3",
-                      "cursor-default font-display sm:text-xl md:text-xl sm:whitespace-nowrap bg-clip-text "
+                      "md:self-start mt-3 md:mt-4 font-thin text-sm sm:text-xl md:text-xl text-slate-500 dark:text-zinc-400 md:ml-3",
+                      "cursor-default font-display sm:whitespace-nowrap bg-clip-text "
                     )}
                   >
                     Software Engineer &amp; System Administrator

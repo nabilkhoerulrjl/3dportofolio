@@ -49,8 +49,9 @@ pipeline {
             steps {
                 sh """
                     echo "Waiting for ${APP_NAME} to respond on port ${APP_PORT}..."
+                    sleep 2
                     for i in \$(seq 1 15); do
-                        if curl -fsS http://127.0.0.1:${APP_PORT}/ > /dev/null; then
+                        if curl -fsS http://127.0.0.1:${APP_PORT}/ > /dev/null 2>&1; then
                             echo "Deployment healthy!"
                             exit 0
                         fi

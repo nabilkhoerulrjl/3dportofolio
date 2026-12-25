@@ -96,7 +96,7 @@ const ContactForm = () => {
   };
 
   return (
-    <form className="min-w-7xl mx-auto sm:mt-4" onSubmit={handleSubmit}>
+    <form className="w-full mx-auto sm:mt-4" onSubmit={handleSubmit}>
       {/* Channel Switcher */}
       <div className="grid grid-cols-2 gap-2 p-1 mb-5 rounded-lg bg-slate-200/70 dark:bg-zinc-900 border border-slate-300/60 dark:border-zinc-800">
         <button
