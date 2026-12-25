@@ -29,9 +29,10 @@ My personal portfolio website: an interactive 3D experience built with Next.js, 
 
 ## 🛠️ Tech Stack
 
-- **Frontend:** Next.js 14, React 18, TypeScript, Tailwind CSS, Shadcn UI, Aceternity UI
-- **Animations:** GSAP, Framer Motion, Spline Runtime, Lenis
-- **Other:** Resend (contact form), Socket.io, Zod
+- **Frontend:** Next.js 14 (App Router, standalone), React 18, TypeScript, Tailwind CSS, Shadcn UI, Aceternity UI
+- **3D & Animations:** Spline Runtime, Three.js, GSAP (`ScrollTrigger`), Framer Motion, Lenis
+- **Backend & Utilities:** Resend (contact form), Socket.io, Zod
+- **Infrastructure & CI/CD:** Docker (multi-stage container), Docker Compose, Jenkins (`Jenkinsfile`)
 
 ## ✏️ Customising
 
@@ -56,9 +57,23 @@ Open http://localhost:3000.
 
 > On Windows PowerShell, if `npm` is blocked by the execution policy, use `npm.cmd` instead (e.g. `npm.cmd run dev`).
 
-## 🚀 Deployment
+## 🚀 Deployment (Docker & Jenkins CI/CD)
 
-Deploy on **Vercel**. Add `RESEND_API_KEY` under *Project Settings → Environment Variables*, then redeploy. Never commit your API keys.
+Project ini dikonfigurasi untuk berjalan di dalam **Docker Container** dan di-deploy melalui **Jenkins** (branch utama: `master`). Detail spesifikasi lengkap tersedia di [`PRD.md`](./PRD.md).
+
+### Menjalankan dengan Docker Compose
+```bash
+cp .env.example .env   # isi RESEND_API_KEY jika form kontak diaktifkan
+docker compose up -d --build
+```
+Aplikasi akan berjalan di `http://localhost:3000` (atau sesuai `APP_PORT` di `.env`).
+
+### CI/CD dengan Jenkins
+1. Buat **Pipeline Job** baru di Jenkins.
+2. Pilih **Pipeline script from SCM** → **Git**, masukkan URL repo dan branch `*/master`.
+3. Arahkan **Script Path** ke `Jenkinsfile`.
+4. (Opsional) Tambahkan Secret Text credential `RESEND_API_KEY` di Jenkins dan uncomment baris `RESEND_API_KEY = credentials('RESEND_API_KEY')` di `Jenkinsfile`.
+5. Jalankan build — Jenkins akan otomatis build Docker image, deploy container, cek health endpoint, dan membersihkan dangling images.
 
 ## 🙏 Credits & Acknowledgements
 

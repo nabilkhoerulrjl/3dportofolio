@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules
+.next
+out
+
+# Git & local env
+.git
+.gitignore
+.env
+.env*.local
+
+# Large repo preview media not used at runtime
+preview_video.gif
+preview_video.mp4
+
+# Docs & CI files
+README.md
+PRD.md
+Jenkinsfile
+docker-compose.yml
+Dockerfile
+.dockerignore
