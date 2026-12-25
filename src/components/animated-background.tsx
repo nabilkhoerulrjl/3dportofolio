@@ -46,6 +46,20 @@ const STATES = {
       },
     },
   },
+  // Experience: keyboard shrinks away (in place) so the career timeline
+  // stays readable; it pops back up when entering the Skills section.
+  experience: {
+    desktop: {
+      scale: { x: 0.001, y: 0.001, z: 0.001 },
+      position: { x: 400, y: -200, z: 0 },
+      rotation: { x: 0, y: 0, z: 0 },
+    },
+    mobile: {
+      scale: { x: 0.001, y: 0.001, z: 0.001 },
+      position: { x: 0, y: -200, z: 0 },
+      rotation: { x: 0, y: 0, z: 0 },
+    },
+  },
   skills: {
     desktop: {
       scale: { x: 0.4, y: 0.4, z: 0.4 },
@@ -108,7 +122,13 @@ const STATES = {
   },
 };
 
-type Section = "hero" | "about" | "skills" | "projects" | "contact";
+type Section =
+  | "hero"
+  | "about"
+  | "experience"
+  | "skills"
+  | "projects"
+  | "contact";
 
 const AnimatedBackground = () => {
   const { isLoading, bypassLoading } = usePreloader();
@@ -368,6 +388,29 @@ const AnimatedBackground = () => {
     gsap.set(kbd.position, {
       ...keyboardStates("hero").position,
     });
+    // Moves the keyboard between two section states
+    const moveKeyboard = (section: Section) => {
+      setActiveSection(section);
+      gsap.to(kbd.scale, { ...keyboardStates(section).scale, duration: 1 });
+      gsap.to(kbd.position, {
+        ...keyboardStates(section).position,
+        duration: 1,
+      });
+      gsap.to(kbd.rotation, {
+        ...keyboardStates(section).rotation,
+        duration: 1,
+      });
+    };
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: "#experience",
+        start: "top 50%",
+        end: "bottom bottom",
+        scrub: true,
+        onEnter: () => moveKeyboard("experience"),
+        onLeaveBack: () => moveKeyboard("hero"),
+      },
+    });
     gsap.timeline({
       scrollTrigger: {
         trigger: "#skills",
@@ -390,19 +433,7 @@ const AnimatedBackground = () => {
             duration: 1,
           });
         },
-        onLeaveBack: () => {
-          setActiveSection("hero");
-          gsap.to(kbd.scale, { ...keyboardStates("hero").scale, duration: 1 });
-          gsap.to(kbd.position, {
-            ...keyboardStates("hero").position,
-            duration: 1,
-          });
-          gsap.to(kbd.rotation, {
-            ...keyboardStates("hero").rotation,
-            duration: 1,
-          });
-          // gsap.to(kbd.rotation, { x: 0, duration: 1 });
-        },
+        onLeaveBack: () => moveKeyboard("experience"),
       },
     });
     gsap.timeline({

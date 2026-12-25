@@ -72,3 +72,74 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+/* ------------------------------------------------------------------
+ * Experience / Career Overview section
+ * Adapted from adrianhajdin/3d-portfolio (src/index.css)
+ * https://github.com/adrianhajdin/3d-portfolio
+ * ------------------------------------------------------------------ */
+:root {
+  --glow-gradient: radial-gradient(circle, #94a3b8 0%, #0f172a 100%);
+}
+.dark {
+  --glow-gradient: radial-gradient(circle, #e5e5e5 0%, #fff 100%);
+}
+
+.gradient-line {
+  background: linear-gradient(
+    180deg,
+    #62e0ff 0%,
+    #52aeff 30%,
+    #fd5c79 65%,
+    #6d45ce 100%
+  );
+}
+
+.glow-card {
+  --start: 0;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 1s ease-in-out;
+}
+
+.glow-card::before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid transparent;
+  background: var(--glow-gradient);
+  background-attachment: fixed;
+  -webkit-mask: linear-gradient(#0000, #0000),
+    conic-gradient(
+      from calc((var(--start) - 15) * 1deg),
+      #ffffff1f 0deg,
+      white,
+      #ffffff00 100deg
+    );
+  mask: linear-gradient(#0000, #0000),
+    conic-gradient(
+      from calc((var(--start) - 15) * 1deg),
+      #ffffff1f 0deg,
+      white,
+      #ffffff00 100deg
+    );
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-clip: padding-box, border-box;
+  mask-clip: padding-box, border-box;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.glow-card:hover::before {
+  opacity: 1;
+}
+
+.glow-card .glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  filter: saturate(200);
+}

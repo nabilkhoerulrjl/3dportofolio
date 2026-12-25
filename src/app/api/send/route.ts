@@ -3,7 +3,12 @@ import { config } from "@/data/config";
 import { Resend } from "resend";
 import { z } from "zod";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Created lazily so the app can build/run without RESEND_API_KEY
+// (the contact form will just return an error until the key is set).
+const getResend = () => {
+  const apiKey = process.env.RESEND_API_KEY;
+  return apiKey ? new Resend(apiKey) : null;
+};
 
 const Email = z.object({
   fullName: z.string().min(2, "Full name is invalid!"),
@@ -21,6 +26,13 @@ export async function POST(req: Request) {
     } = Email.safeParse(body);
     if (!zodSuccess)
       return Response.json({ error: zodError?.message }, { status: 400 });
+
+    const resend = getResend();
+    if (!resend)
+      return Response.json(
+        { error: "Email service is not configured (missing RESEND_API_KEY)." },
+        { status: 500 }
+      );
 
     const { data: resendData, error: resendError } = await resend.emails.send({
       from: "Porfolio <onboarding@resend.dev>",
